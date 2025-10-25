@@ -1,4 +1,5 @@
 const moment = require('moment');
+const bcrypt = require('bcryptjs');
 
 exports.formatPhoneNumber = (phone) => {
   if (!phone) return null;
@@ -19,6 +20,22 @@ exports.formatPhoneNumber = (phone) => {
   }
   
   return cleaned;
+};
+
+/**
+ * Hash a PIN for secure storage
+ */
+exports.hashPin = async (pin) => {
+  const saltRounds = 10;
+  return await bcrypt.hash(pin, saltRounds);
+};
+
+/**
+ * Verify a PIN against the stored hash
+ */
+exports.verifyPin = async (pin, pinHash) => {
+  if (!pin || !pinHash) return false;
+  return await bcrypt.compare(pin, pinHash);
 };
 
 exports.generateTransactionId = () => {
@@ -88,4 +105,33 @@ exports.retryOperation = async (operation, maxRetries = 3, delay = 1000) => {
       await this.sleep(delay * Math.pow(2, i)); // Exponential backoff
     }
   }
+};
+
+/**
+ * Validate PIN format (4 digits)
+ */
+exports.validatePIN = (pin) => {
+  return /^\d{4}$/.test(pin);
+};
+
+/**
+ * Generate a random 4-digit PIN for card activation
+ */
+exports.generateRandomPIN = () => {
+  return Math.floor(1000 + Math.random() * 9000).toString();
+};
+
+/**
+ * Mask sensitive information for logging
+ */
+exports.maskSensitiveInfo = (data) => {
+  if (typeof data !== 'string') return data;
+  
+  // Mask phone numbers
+  data = data.replace(/(\d{3})\d{4}(\d{3})/g, '$1****$2');
+  
+  // Mask PINs
+  data = data.replace(/(pin[=:]?\s*)(\d{4})/gi, '$1****');
+  
+  return data;
 };

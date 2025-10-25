@@ -24,8 +24,8 @@ async function startServer() {
   app.listen(PORT, () => {
     console.log(`🚀 FuelPoa Server running on port ${PORT}`);
     console.log(`📊 Environment: ${process.env.NODE_ENV}`);
-    console.log(`🔗 Health check: http://localhost:${PORT}/health`);
-    console.log(`🔗 API Base: http://localhost:${PORT}/api`);
+    console.log(`🔗 Health check: https://824661ae8a3f.ngrok-free.app:${PORT}/health`);
+    console.log(`🔗 API Base: https://824661ae8a3f.ngrok-free.app:${PORT}/api`);
   });
 }
 

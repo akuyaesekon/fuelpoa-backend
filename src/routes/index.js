@@ -6,7 +6,7 @@ const transactionRoutes = require('./transactions');
 const ussdRoutes = require('./ussd');
 const adminRoutes = require('./admin');
 const reconciliationRoutes = require('./reconciliation');
-const africastalkingRoutes = require('./africastalking'); // Add this line
+const africastalkingRoutes = require('./africastalking'); 
 
 const router = express.Router();
 
@@ -18,7 +18,7 @@ router.use('/transactions', transactionRoutes);
 router.use('/ussd', ussdRoutes);
 router.use('/admin', adminRoutes);
 router.use('/reconciliation', reconciliationRoutes);
-router.use('/africastalking', africastalkingRoutes); // Add this line
+router.use('/africastalking', africastalkingRoutes); 
 
 // Default API route
 router.get('/', (req, res) => {
@@ -35,7 +35,7 @@ router.get('/', (req, res) => {
       ussd: '/api/ussd',
       admin: '/api/admin',
       reconciliation: '/api/reconciliation',
-      africastalking: '/api/africastalking' // Add this line
+      africastalking: '/api/africastalking' 
     }
   });
 });
